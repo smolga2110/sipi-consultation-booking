@@ -1,0 +1,9 @@
+{
+  "entryPoints": [
+    "src/domain/rules.ts",
+    "src/domain/consultations.ts",
+    "src/db/schema.ts"
+  ],
+  "out": "developer-docs",
+  "name": "Документация разработчика — Консультации"
+}

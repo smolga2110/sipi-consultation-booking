@@ -1,0 +1,8 @@
+* { box-sizing: border-box; }
+:root { --ink: #17233b; --muted: #526077; --line: #dce4f2; --brand: #294ec6; }
+body { margin: 0; color: var(--ink); background: #f5f7fc; font: 1rem/1.55 Inter, "Segoe UI", Arial, sans-serif; }
+a { color: var(--brand); }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+h1,h2,h3,p { margin: 0; }
+:focus-visible { outline: 3px solid #5674e2; outline-offset: 3px; }
