@@ -6,7 +6,7 @@ import type { Role } from "../src/domain/rules";
 
 const password = "Consultation-demo-2026";
 const accounts: Array<[string, string, Role]> = [
-  ["student@example.test", "Анна Орлова", "student"],
+  ["student@example.test", process.env.DEMO_STUDENT_NAME?.trim() || "Анна Орлова", "student"],
   ["student2@example.test", "Илья Волков", "student"],
   ["teacher@example.test", "Мария Соколова", "teacher"],
   ["teacher2@example.test", "Павел Беляев", "teacher"],
@@ -18,7 +18,7 @@ try {
   for (const [email, name, role] of accounts) {
     const [existing] = await db.select().from(user).where(eq(user.email, email));
     const id = existing?.id ?? (await auth.api.signUpEmail({ body: { name, email, password } })).user.id;
-    await db.update(user).set({ role }).where(eq(user.id, id));
+    await db.update(user).set({ role, name }).where(eq(user.id, id));
     if (role !== "teacher") continue;
     const [published] = await db.select().from(slot).where(eq(slot.teacherId, id)).limit(1);
     if (published) continue;
